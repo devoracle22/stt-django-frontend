@@ -4,9 +4,9 @@ import Home from "@/pages/home.tsx";
 
 export default function App() {
   return (
-    <>
+    <div className="bg-slate-400 h-screen w-screen overflow-x-hidden">
       {/*<RouterProvider router={router}/>*/}
         <Home />
-    </>
+    </div>
   )
 }
