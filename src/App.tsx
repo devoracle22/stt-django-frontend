@@ -1,7 +1,12 @@
+// import {RouterProvider} from "react-router-dom";
+// import {router} from "@/routes.tsx";
+import Home from "@/pages/home.tsx";
+
 export default function App() {
   return (
     <>
-      <h1 className="font-bold">Hello, world</h1>
+      {/*<RouterProvider router={router}/>*/}
+        <Home />
     </>
   )
 }
