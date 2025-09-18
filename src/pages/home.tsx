@@ -85,16 +85,12 @@ const Home = () => {
         setIsDragRejected(rejected);
     };
     
-    const handleFileSelection = (fileExists: boolean) => {
-        setHasFile(fileExists);
-    };
-
     return (
         <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 p-6">
             <div className="max-w-6xl mx-auto space-y-8">
                 {/* File Upload Section */}
                 <div className="bg-white rounded-2xl shadow-lg p-6">
-                    <Dropzone onDragRejected={handleDragRejected} hasFile={hasFile} />
+                    <Dropzone onDragRejected={handleDragRejected} hasFile={hasFile} onFileSelected={setHasFile} />
                 </div>
 
                 {/* Transcription Section */}
@@ -103,7 +99,7 @@ const Home = () => {
                         <h2 className="text-2xl font-bold text-gray-800">Transcription</h2>
                         <button
                             onClick={handleGenerateTranscription}
-                            disabled={isTranscribing || isDragRejected}
+                            disabled={isTranscribing || isDragRejected || !hasFile}
                             className="px-6 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                         >
                             {isTranscribing ? "Transcribing..." : "Generate Transcription"}

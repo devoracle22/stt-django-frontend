@@ -9,10 +9,11 @@ type MediaFile = {
 
 type DropzoneProps = {
     onDragRejected?: (isRejected: boolean) => void;
+    onFileSelected: (hasFile: boolean) => void;
     hasFile: boolean;
 };
 
-const Dropzone = ({ onDragRejected, hasFile }: DropzoneProps) => {
+const Dropzone = ({ onDragRejected, hasFile, onFileSelected }: DropzoneProps) => {
     const [selected, setSelected] = useState<MediaFile | null>(null)
     const [progress, setProgress] = useState<number>(0)
     const [isLoading, setIsLoading] = useState<boolean>(false)
@@ -62,7 +63,14 @@ const Dropzone = ({ onDragRejected, hasFile }: DropzoneProps) => {
 
         // Read as array buffer to get progress events
         reader.readAsArrayBuffer(file)
-    }, [selected])
+        onFileSelected(true)
+    }, [selected, onFileSelected])
+
+    const handleRemoveFile = () => {
+        if (selected?.objectUrl) URL.revokeObjectURL(selected.objectUrl);
+        setSelected(null);
+        onFileSelected(false); // Update parent state
+    };
 
     const {getRootProps, getInputProps, isDragActive, isFocused, isDragAccept, isDragReject, open} = useDropzone({
         onDrop,
@@ -140,7 +148,17 @@ const Dropzone = ({ onDragRejected, hasFile }: DropzoneProps) => {
 
             {selected && !isLoading && (
                 <div className="mt-6 space-y-3">
-                    <div className="text-sm text-muted-foreground">Selected: {selected.file.name}</div>
+                    <div className="flex justify-between items-center">
+                        <div className="text-sm text-muted-foreground">
+                            Selected: {selected.file.name}
+                        </div>
+                        <button
+                            onClick={handleRemoveFile}
+                            className="text-red-600 hover:text-red-800 text-sm"
+                        >
+                            Remove
+                        </button>
+                    </div>
                     <div className="rounded-lg overflow-hidden bg-black/5">
                         {selected.kind === "video" ? (
                             <video src={selected.objectUrl} className="w-full max-h-[360px]" controls />
