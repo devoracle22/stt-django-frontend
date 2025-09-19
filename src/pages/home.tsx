@@ -43,7 +43,7 @@ type MediaFile = {
 }
 
 const Home = () => {
-    const [transcription, setTranscription] = useState("");
+    const [transcript, setTranscript] = useState("");
     const [selectedType, setSelectedType] = useState<RecordingType>("meeting");
     const [selectedQuestions, setSelectedQuestions] = useState<string[]>([]);
     const [customQuestion, setCustomQuestion] = useState("");
@@ -75,7 +75,7 @@ const Home = () => {
             <div className="max-w-6xl mx-auto space-y-8">
                 {/* File Upload Section */}
                 <div className="bg-white rounded-2xl shadow-lg p-6">
-                    <FileUploader onDragRejected={handleDragRejected} selectedFile={selectedFile} onChange={setSelectedFile} />
+                    <FileUploader onDragRejected={handleDragRejected} selectedFile={selectedFile} onChange={setSelectedFile} setTranscript={setTranscript} />
                 </div>
 
                 {/* Transcription Section */}
@@ -87,12 +87,12 @@ const Home = () => {
                     {/* Transcription Field */}
                     <div className="relative">
                         <textarea
-                            value={transcription}
+                            value={transcript}
                             readOnly
                             placeholder="Transcription will appear here after processing..."
                             className="w-full h-96 p-4 border border-gray-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-50 text-gray-700"
                         />
-                        {transcription && (
+                        {transcript && (
                             <div className="absolute top-2 right-2 bg-green-100 text-green-800 px-2 py-1 rounded text-xs font-medium">
                                 Ready
                             </div>
