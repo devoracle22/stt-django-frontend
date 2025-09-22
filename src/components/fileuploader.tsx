@@ -1,20 +1,15 @@
 import {useDropzone} from "react-dropzone";
 import {useCallback, useMemo, useRef, useState} from "react";
-
-type MediaFile = {
-    file: File;
-    objectUrl: string;
-    kind: "audio" | "video";
-}
+import { FileInfoResponse, MediaFile } from "@/pages/home";
 
 type DropzoneProps = {
     onDragRejected?: (isRejected: boolean) => void;
     selectedFile: MediaFile | null;
     onChange: (file: MediaFile | null) => void;
-    setTranscript: (script: string | "") => void;
+    setFileInfoResponse: (fileInfo: FileInfoResponse | null) => void;
 };
 
-const FileUploader = ({ onDragRejected, selectedFile, onChange, setTranscript }: DropzoneProps) => {
+const FileUploader = ({ onDragRejected, selectedFile, onChange, setFileInfoResponse }: DropzoneProps) => {
     const [progress, setProgress] = useState<number>(0)
     const [isLoading, setIsLoading] = useState<boolean>(false)
     const intervalRef = useRef<number | null>(null)
@@ -125,7 +120,7 @@ const FileUploader = ({ onDragRejected, selectedFile, onChange, setTranscript }:
             if (!response.ok) throw new Error('Upload failed');
             
             const result = await response.json();
-            setTranscript(result.transcript);
+            setFileInfoResponse(result) as FileInfoResponse | unknown
         } catch (error) {
 
         } finally {
