@@ -114,7 +114,8 @@ const FileUploader = ({ onDragRejected, selectedFile, onChange, setFileInfoRespo
 
             const response = await fetch('http://localhost:8000/stt/transcription', {
                 method: 'POST',
-                body: formData
+                body: formData,
+                credentials: 'include'
             })
             
             if (!response.ok) throw new Error('Upload failed');

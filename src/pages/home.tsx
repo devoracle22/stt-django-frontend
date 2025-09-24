@@ -17,6 +17,7 @@ export type FileInfoResponse = {
 
 const Home = () => {
     const [fileInfoResponse, setFileInfoResponse] = useState<FileInfoResponse | null>();
+    const [question, setQuestion] = useState("");
     const [answer, setAnswer] = useState("");
     const [isDragRejected, setIsDragRejected] = useState(false);
     const [selectedFile, setSelectedFile] = useState<MediaFile | null>(null);
@@ -24,6 +25,24 @@ const Home = () => {
     const handleDragRejected = (rejected: boolean) => {
         setIsDragRejected(rejected);
     };
+
+    const handleGenerateQuestion = async () => {
+        try {
+            const response = await fetch('http://localhost:8000/stt/transcription/answer', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',  // Required header
+                },
+                body: JSON.stringify({ question }),  // Direct JSON serialization
+                credentials: 'include'
+            })
+            
+            const result = await response.json();
+            setAnswer(result.answer);
+        } catch (error) {
+            console.log(error)
+        }
+    }
     
     return (
         <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 p-6">
@@ -78,10 +97,14 @@ const Home = () => {
                         <div className="flex space-x-2">
                             <input
                                 type="text"
+                                value={question}
+                                onChange={(e) => setQuestion(e.target.value)}
                                 placeholder="Add custom question..."
                                 className="flex-1 p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                             />
                             <button
+                                onClick={handleGenerateQuestion}
+                                type="submit"
                                 className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
                             >
                                 Generate Answer
@@ -95,7 +118,7 @@ const Home = () => {
                     <h3 className="text-xl font-semibold text-gray-800 mb-4">Answer</h3>
                     <textarea
                         value={answer}
-                        onChange={(e) => setAnswer(e.target.value)}
+                        disabled
                         placeholder="Your answer will appear here based on the selected questions and transcription..."
                         className="w-full h-32 p-4 border border-gray-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
