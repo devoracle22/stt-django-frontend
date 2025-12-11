@@ -19,11 +19,10 @@ const Home = () => {
     const [fileInfoResponse, setFileInfoResponse] = useState<FileInfoResponse | null>();
     const [question, setQuestion] = useState("");
     const [answer, setAnswer] = useState("");
-    const [isDragRejected, setIsDragRejected] = useState(false);
     const [selectedFile, setSelectedFile] = useState<MediaFile | null>(null);
 
-    const handleDragRejected = (rejected: boolean) => {
-        setIsDragRejected(rejected);
+    const handleDragRejected = (_rejected: boolean) => {
+        // No-op: drag rejection state not needed
     };
 
     const handleGenerateQuestion = async () => {

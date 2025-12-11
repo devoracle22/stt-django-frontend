@@ -15,8 +15,6 @@ const FileUploader = ({ onDragRejected, selectedFile, onChange, setFileInfoRespo
     const intervalRef = useRef<number | null>(null)
     const [isTranscribing, setIsTranscribing] = useState(false);
     const [transcriptionProgress, setTranscriptionProgress] = useState(0);
-    const [showTranscriptionProgress, setShowTranscriptionProgress] = useState(true);
-
     const onDrop = useCallback((acceptedFiles: File[]) => {
         const file = acceptedFiles?.[0]
         if (!file) return
@@ -212,14 +210,13 @@ const FileUploader = ({ onDragRejected, selectedFile, onChange, setFileInfoRespo
                         <span className="font-medium ml-2">{transcriptionProgress}%</span>
                     </div>
                     </div>
-                    {showTranscriptionProgress && (
-                        <div className="w-full bg-gray-200 rounded-full h-3">
-                            <div
-                                className="bg-blue-600 h-3 rounded-full transition-all duration-300"
-                                style={{ width: `${transcriptionProgress}%` }}
-                            />
-                        </div>
-                    )}
+                    
+                    <div className="w-full bg-gray-200 rounded-full h-3">
+                        <div
+                            className="bg-blue-600 h-3 rounded-full transition-all duration-300"
+                            style={{ width: `${transcriptionProgress}%` }}
+                        />
+                    </div>
                 </div>
             )}
         </div>
